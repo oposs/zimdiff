@@ -9,19 +9,22 @@ an HTML mail listing new, changed and deleted appointments.
 ## Install
 
 ```sh
-./bootstrap            # only in a fresh checkout
-./configure --prefix=/opt/zimdiff
+./bootstrap            # only in a git checkout
+./configure
 make
-make install
 ```
 
 `configure` needs perl 5.26 or newer, a C compiler and the OpenSSL headers.
 `make` installs the Perl modules from `cpanfile` into `thirdparty/`.
 
+zimdiff runs from this directory: `bin/zimdiff` uses `etc/` and `var/` of
+the tree. Skip `make install`; an installed copy keeps its state in a
+directory owned by whoever ran the install, and a user timer cannot write
+there.
+
 ## Setup
 
 ```sh
-cd /opt/zimdiff
 cp etc/zimdiff.conf.dist etc/zimdiff.conf
 chmod 600 etc/zimdiff.conf
 $EDITOR etc/zimdiff.conf
@@ -49,17 +52,15 @@ SOAP or REST interfaces. To revoke the passcode, remove it from the same list.
 To run it daily at 07:00 from a systemd user timer:
 
 ```
-/opt/zimdiff/bin/zimdiff --install-service
+bin/zimdiff --install-service
 loginctl enable-linger    # also run while you are logged out
 ```
 
-`--install-service=18:30` picks another time, `--uninstall-service`
-removes the timer again.
+The timer runs this copy of `bin/zimdiff`, so keep the directory and its
+`thirdparty/` in place. `--install-service=18:30` picks another time,
+`--uninstall-service` removes the timer again.
 
 `bin/zimdiff --man` documents the options and config keys.
-
-The source tree runs without installing: after `make`, `bin/zimdiff` uses
-`etc/` and `var/` of the tree.
 
 ## Credits
 
