@@ -17,7 +17,7 @@ use Encode qw(encode_utf8);
 use Getopt::Long 2.25 qw(:config posix_default no_ignore_case);
 use Pod::Usage 1.14;
 
-our $VERSION = '2.1.1'; # VERSION
+our $VERSION = '2.1.2'; # VERSION
 
 my $ROOT = path($FindBin::RealBin)->dirname;
 
@@ -840,5 +840,6 @@ The initial code was written by Tobi Oetiker E<lt>tobi@oetiker.chE<gt>.
  2026-11-10    Config file, HTML mail, self-contained layout
  2026-11-10    2.1.0: CalDAV with application passcode, no SOAP login
  2026-11-11    2.1.1: --install-service, --uninstall-service
+ 2026-12-07    2.1.2: Mojolicious 9.55
 
 =cut
